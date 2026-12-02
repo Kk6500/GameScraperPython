@@ -70,11 +70,11 @@ async def scrape_sites():
                     #grabs gamecard
                     gamecard = page.locator(site.game_card_selector).first
                     #grabs title
-                    title_element = gamecard.locator(site.title_selector).first
-                    title = await title_element.get_attribute("title")
+                    title = await gamecard.locator(site.title_selector).first.inner_text()
                     #grabs price
-                    price_element = gamecard.locator(site.price_selector).first
-                    game_price = await price_element.inner_text()
+                    game_price = await gamecard.locator(site.price_selector).first.inner_text()
+
+
                     game_price = clean_price(game_price)
                     site_found = (site.site_name)
 

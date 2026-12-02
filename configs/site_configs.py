@@ -15,7 +15,7 @@ loaded = SiteScraperConfig(
     target_url="https://www.loaded.com/#q=",
     wait_selector="div.algolia-instant-selector-results",
     game_card_selector="div.product-info",
-    title_selector="p.text-sm",
+    title_selector=".//h3[@itemprop='name']",
     price_selector="span.after_special",
     cookie_reject=""
 )
