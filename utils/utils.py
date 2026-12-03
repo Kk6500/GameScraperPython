@@ -25,3 +25,12 @@ def availablility_checker(game_title, title, site_found):
     else:
         return True
 
+def get_game_title(gamecount):
+    if gamecount > 0:
+        response = input("Would you like to continue adding games? y/n: ").lower()
+        while response not in ("y", "n"):
+            print("Thats not a y or n Try again.")
+            response = input("Would you like to continue adding games? y/n: ").lower()
+        if response == "n":
+            return False
+    return input("enter game title")

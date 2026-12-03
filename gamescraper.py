@@ -5,7 +5,8 @@ from urllib.parse import quote_plus
 from playwright.async_api import async_playwright
 from configs.site_configs import (loaded, kinguin)
 from difflib import SequenceMatcher
-from utils.utils import clean_price, availablility_checker
+from utils.utils import clean_price, availablility_checker, get_game_title
+
 
 
 async def scrape_sites():
@@ -18,22 +19,13 @@ async def scrape_sites():
                 "useAutomationExtension": False
                 }
         )
-
         gamecount = 0
         configs = [loaded, kinguin]
         while gamecount < 10:
-            if gamecount > 0:
-                response = input(
-                    "Would you like to continue adding games? y/n: "
-                ).lower()
-                if response == "n":
-                    break
-                elif response != "y":
-                    print("Thats not a y or n Try again.")
-                    continue
+            game_title = get_game_title(gamecount)
+            if game_title is False:
+                break
 
-            print("Enter the game name:")
-            game_title = input()
             url_title = quote_plus(game_title)
 
             game_dict = {}
@@ -83,13 +75,13 @@ async def scrape_sites():
 
 
                     #matches the game title against the sites cutting unnecessary details from the end.
-                    availablility_checker(game_title, title, site_found)
+                    if not availablility_checker(game_title, title, site_found):
+                        continue
 
                     # if first time game is added regardless if already in the list it will only update if the new site/storefront is cheaper.
-                    if title not in game_dict:
-                        game_dict[game_title] = [game_price, site_found]
-                    elif Decimal(game_price) < Decimal(game_dict[title][0]):
-                        game_dict[game_title] = [game_price, site_found]
+                    if game_title not in game_dict:
+                        game_dict[game_title] = []
+                    game_dict[game_title].append([game_price, site_found])
                     print(game_dict)
 
 
@@ -107,7 +99,8 @@ async def scrape_sites():
 if __name__ == "__main__":
     asyncio.run(scrape_sites())
 
-
 # something for parallelization per site. 
 # something for api call and comparing maybe bring sql in if possible
 # finally implement something for github actions
+#hings like the Page Object Model (POM), fixtures, parallel test execution, reporting (like Allure), and handling flaky tests.
+# • Expand your testing scope: Look into contract testing, mocking/stubbing APIs, and containerized test runs with Docker.
