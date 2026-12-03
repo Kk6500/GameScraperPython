@@ -20,7 +20,7 @@ async def scrape_sites():
         )
 
         gamecount = 0
-        configs = [kinguin]
+        configs = [loaded, kinguin]
         while gamecount < 10:
             if gamecount > 0:
                 response = input(
@@ -71,11 +71,14 @@ async def scrape_sites():
                     gamecard = page.locator(site.game_card_selector).first
                     #grabs title
                     title = await gamecard.locator(site.title_selector).first.inner_text()
+                    print(title)
                     #grabs price
                     game_price = await gamecard.locator(site.price_selector).first.inner_text()
+                    print(game_price)
 
 
                     game_price = clean_price(game_price)
+
                     site_found = (site.site_name)
 
 
@@ -104,7 +107,7 @@ async def scrape_sites():
 if __name__ == "__main__":
     asyncio.run(scrape_sites())
 
-# implement more sites
+
 # something for parallelization per site. 
 # something for api call and comparing maybe bring sql in if possible
 # finally implement something for github actions
