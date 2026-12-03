@@ -33,4 +33,21 @@ def get_game_title(gamecount):
             response = input("Would you like to continue adding games? y/n: ").lower()
         if response == "n":
             return False
-    return input("enter game title")
+    return input("enter game title: ")
+
+async def cookie_rejecter(site, page):
+    if site.cookie_reject != "":
+        try:
+            await page.locator(site.cookie_reject).wait_for(
+                state="visible",
+                timeout=2500
+            )
+            await page.locator(site.cookie_reject).click()
+        except:
+            pass
+
+def site_results(game_title, game_dict, game_price, site_found):
+    if game_title not in game_dict:
+        game_dict[game_title] = []
+    game_dict[game_title].append([game_price, site_found])
+    print(game_dict)

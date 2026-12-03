@@ -5,7 +5,7 @@ from urllib.parse import quote_plus
 from playwright.async_api import async_playwright
 from configs.site_configs import (loaded, kinguin)
 from difflib import SequenceMatcher
-from utils.utils import clean_price, availablility_checker, get_game_title
+from utils.utils import clean_price, availablility_checker, get_game_title, cookie_rejecter, site_results
 
 
 
@@ -46,18 +46,10 @@ async def scrape_sites():
                     )
                     print(f"{site.site_name} loaded!")
 
-                    await page.pause()
+                    #await page.pause()
 
                     #rejects cookies if needed
-                    if site.cookie_reject != "":
-                        try:
-                            await page.locator(site.cookie_reject).wait_for(
-                                state="visible",
-                                timeout=2500
-                            )
-                            await page.locator(site.cookie_reject).click()
-                        except:
-                            pass
+                    await cookie_rejecter(site, page)
 
                     #grabs gamecard
                     gamecard = page.locator(site.game_card_selector).first
@@ -79,11 +71,7 @@ async def scrape_sites():
                         continue
 
                     # if first time game is added regardless if already in the list it will only update if the new site/storefront is cheaper.
-                    if game_title not in game_dict:
-                        game_dict[game_title] = []
-                    game_dict[game_title].append([game_price, site_found])
-                    print(game_dict)
-
+                    site_results(game_title, game_dict, game_price, site_found)
 
                 except Exception as e:
                     print(f"Error: {e}")
