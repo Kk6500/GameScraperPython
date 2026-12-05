@@ -1,5 +1,5 @@
 from decimal import Decimal
-from utils.utils import clean_price, availablility_checker, get_game_title
+from utils.utils import clean_price, availability_checker, get_game_title
 from unittest.mock import patch
 import pytest
 
@@ -18,12 +18,12 @@ def test_clean_price_invalid():
         clean_price("Free")
 
 # availablility_checker function
-def test_availability_checker_match():
-    result = availablility_checker("red dead redemption 2", "GTA VI", "don't matter")
+def test_availability_checker_no_match():
+    result = availability_checker("red dead redemption 2", "GTA VI", "don't matter")
     assert result is False
 
-def test_availability_checker_no_match():
-    result = availablility_checker("red dead redemption 2", "red dead redemption 2 pc steam account nonsense", "don't matter")
+def test_availability_checker_match():
+    result = availability_checker("red dead redemption 2", "red dead redemption 2 pc steam account nonsense", "don't matter")
     assert result is True
 
 # get_game_title_tests

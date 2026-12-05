@@ -1,14 +1,6 @@
-import asyncio
-import re
 import os
 import httpx
-from decimal import Decimal
-from urllib.parse import quote_plus
-from playwright.async_api import async_playwright
-from configs.site_configs import (loaded, kinguin)
-from difflib import SequenceMatcher
 from dotenv import load_dotenv
-load_dotenv()
 
 #gets game and game id from ITAD
 async def search_game(game_title):

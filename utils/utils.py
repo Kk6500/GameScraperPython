@@ -1,10 +1,6 @@
-import asyncio
 import re
 from decimal import Decimal
-from urllib.parse import quote_plus
-from playwright.async_api import async_playwright
-from configs.site_configs import (kinguin)
-from difflib import SequenceMatcher
+from playwright.async_api import TimeoutError
 
 #removes anything that isn't a number or .
 def clean_price(price):
@@ -14,7 +10,7 @@ def clean_price(price):
     return Decimal(price)
 
 #matches the game title against the sites found title to determine if available
-def availablility_checker(game_title, title, site_found):
+def availability_checker(game_title, title, site_found):
     pattern = re.compile(
         rf"^{re.escape(game_title)}",
         re.IGNORECASE
@@ -46,7 +42,7 @@ async def cookie_rejecter(site, page):
                 timeout=2500
             )
             await page.locator(site.cookie_reject).click()
-        except:
+        except TimeoutError:
             pass
 
 # adds price and the site it was found into gamedict bound to key title

@@ -1,19 +1,13 @@
 import asyncio
-import re
-import os
-import httpx
-from decimal import Decimal
 from urllib.parse import quote_plus
 from playwright.async_api import async_playwright
 from configs.site_configs import (loaded, kinguin)
-from difflib import SequenceMatcher
-from utils.utils import clean_price, availablility_checker, get_game_title, cookie_rejecter, site_results, add_api_results
+from utils.utils import clean_price, availability_checker, get_game_title, cookie_rejecter, site_results, add_api_results
 from api.api import search_game, get_game_prices
 from dotenv import load_dotenv
 
+
 load_dotenv()
-
-
     
 async def scrape_sites():
     async with async_playwright() as playwright:
@@ -52,7 +46,7 @@ async def scrape_sites():
                     )
                     print(f"{site.site_name} loaded!")
 
-                    #await page.pause()
+                    await page.pause()
 
                     #rejects cookies if needed
                     await cookie_rejecter(site, page)
@@ -73,14 +67,15 @@ async def scrape_sites():
 
 
                     #matches the game title against the sites cutting unnecessary details from the end.
-                    if not availablility_checker(game_title, title, site_found):
+                    if not availability_checker(game_title, title, site_found):
                         continue
 
                     # if first time game is added regardless if already in the list it will only update if the new site/storefront is cheaper.
                     site_results(game_title, game_dict, game_price, site_found)
 
                     game_id = await search_game(game_title)
-                    itad_prices = await get_game_prices(game_id)
+                    if game_id is not None:
+                        itad_prices = await get_game_prices(game_id)
 
                     print(itad_prices)
                     #{'current_price': 50.99, 'current_shop': 'PlanetPlay', 'historical_low': 29.95, 'historical_low_shop': 'GameBillet'}

@@ -27,7 +27,7 @@ kinguin = SiteScraperConfig(
     game_card_selector="//*[@itemtype='https://schema.org/Product']",
     title_selector='h3[itemprop="name"]',
     price_selector="span.min",
-    cookie_reject="get_by_role('button', name='Reject All')"
+    cookie_reject='//*[@id="onetrust-reject-all-handler"]'
 )
 
 # greenmangaming = SiteScraperConfig(
