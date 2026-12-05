@@ -57,6 +57,7 @@ def site_results(game_title, game_dict, game_price, site_found):
     print(game_dict)
 
 # adds price and the site it was found into gamedict bound to key title
-def add_api_results(game_dict, game_title, itad_prices):
-    game_dict[game_title].append(["API historical low", itad_prices['historical_low'],itad_prices["historical_low_shop"]])
-    game_dict[game_title].append(["API current low", itad_prices['current_price'], itad_prices['current_shop']])
+def add_api_results(itad_dict, game_title, itad_prices):
+    itad_dict[game_title] = []
+    itad_dict[game_title].append(["API historical low", itad_prices['historical_low'],itad_prices["historical_low_shop"]])
+    itad_dict[game_title].append(["API current low", itad_prices['current_price'], itad_prices['current_shop']])

@@ -88,8 +88,18 @@ async def scrape_sites():
                     itad_current_price_shop = itad_prices['current_shop']
                     itad_historical_low = itad_prices['historical_low']
                     itad_historical_low_shop = itad_prices['historical_low_shop']
-                    
-                    
+
+
+                    website_lowest = 9999
+                    website_lowest_store = ""
+                    prices = game_dict[game_title]
+                    for game_price123 in prices:
+                        if game_price123[0] < website_lowest:
+                            website_lowest = game_price123[0]
+                            website_lowest_store = game_price123[1]
+
+                    if website_lowest > itad_current_price:
+                        print("")
 
                 except Exception as e:
                     print(f"Error: {e}")
@@ -98,8 +108,25 @@ async def scrape_sites():
                     await context.close()
                     
             #adds api results to game dict
-            add_api_results(game_dict, game_title, itad_prices)
-            print(game_dict)
+            itad_dict = {}
+            add_api_results(itad_dict, game_title, itad_prices)
+            print(itad_dict)
+
+            if website_lowest < itad_current_price:
+                price_result = f"{website_lowest} on {website_lowest_store} is lower than {itad_current_price} we beat the current price api"
+            elif website_lowest < itad_historical_low:
+                price_result = f"{website_lowest} on {website_lowest_store} is lower than {itad_historical_low} we beat the all time price api"
+            else:
+                price_result = f"{itad_current_price} is lower than {website_lowest} on {website_lowest_store} the api did its job"
+            print(price_result)
+
+
+
+
+
+
+
+
             gamecount += 1
 
 
@@ -112,5 +139,5 @@ if __name__ == "__main__":
 
 # something for parallelization per site. 
 # finally implement something for github actions
-#hings like the Page Object Model (POM), fixtures, parallel test execution, reporting (like Allure), and handling flaky tests.
+# things like the Page Object Model (POM), fixtures, parallel test execution, reporting (like Allure), and handling flaky tests.
 # • Expand your testing scope: Look into contract testing, mocking/stubbing APIs, and containerized test runs with Docker.
