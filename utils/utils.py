@@ -6,14 +6,15 @@ from playwright.async_api import async_playwright
 from configs.site_configs import (kinguin)
 from difflib import SequenceMatcher
 
+#removes anything that isn't a number or .
 def clean_price(price):
     price = re.sub(r"[^\d.]", "", price)
     if not price:
         raise ValueError("Invalid price")
     return Decimal(price)
 
+#matches the game title against the sites found title to determine if available
 def availablility_checker(game_title, title, site_found):
-    # matches the game title against the sites cutting unnecessary details from the end.
     pattern = re.compile(
         rf"^{re.escape(game_title)}",
         re.IGNORECASE
@@ -25,8 +26,9 @@ def availablility_checker(game_title, title, site_found):
     else:
         return True
 
+#lets the user determine if they want to continue looking for more games breaks and if so what game
 def get_game_title(gamecount):
-    if gamecount > 0:
+    if gamecount > 0: 
         response = input("Would you like to continue adding games? y/n: ").lower()
         while response not in ("y", "n"):
             print("Thats not a y or n Try again.")
@@ -35,6 +37,7 @@ def get_game_title(gamecount):
             return False
     return input("enter game title: ")
 
+# rejects the cookie notification if needed
 async def cookie_rejecter(site, page):
     if site.cookie_reject != "":
         try:
@@ -46,8 +49,14 @@ async def cookie_rejecter(site, page):
         except:
             pass
 
+# adds price and the site it was found into gamedict bound to key title
 def site_results(game_title, game_dict, game_price, site_found):
     if game_title not in game_dict:
         game_dict[game_title] = []
     game_dict[game_title].append([game_price, site_found])
     print(game_dict)
+
+# adds price and the site it was found into gamedict bound to key title
+def add_api_results(game_dict, game_title, itad_prices):
+    game_dict[game_title].append(["API historical low", itad_prices['historical_low'],itad_prices["historical_low_shop"]])
+    game_dict[game_title].append(["API current low", itad_prices['current_price'], itad_prices['current_shop']])
