@@ -1,7 +1,6 @@
 import os
 import httpx
-from dotenv import load_dotenv
-
+from decimal import Decimal
 #gets game and game id from ITAD
 async def search_game(game_title):
     ITAD_API_KEY = os.getenv("ITAD_API_KEY")
@@ -31,6 +30,9 @@ async def search_game(game_title):
 
 #gets current lows and historical lows from the api
 async def get_game_prices(game_id):
+    if not game_id:
+        return None
+    
     ITAD_API_KEY = os.getenv("ITAD_API_KEY")
     BASE_URL = "https://api.isthereanydeal.com"
 
@@ -59,9 +61,12 @@ async def get_game_prices(game_id):
     current = entry.get("current") or {}
     lowest = entry.get("lowest") or {}
 
+    current_price = (current.get("price") or {}).get("amount")
+    historical_low = (lowest.get("price") or {}).get("amount")
+
     return {
-        "current_price": (current.get("price") or {}).get("amount"),
+        "current_price": Decimal(str(current_price)),
         "current_shop": (current.get("shop") or {}).get("name"),
-        "historical_low": (lowest.get("price") or {}).get("amount"),
+        "historical_low": Decimal(str(historical_low)),
         "historical_low_shop": (lowest.get("shop") or {}).get("name"),
     }

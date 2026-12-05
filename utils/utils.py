@@ -3,7 +3,7 @@ from decimal import Decimal
 from playwright.async_api import TimeoutError
 
 #removes anything that isn't a number or .
-def clean_price(price):
+def clean_price(price: str) -> Decimal:
     price = re.sub(r"[^\d.]", "", price)
     if not price:
         raise ValueError("Invalid price")
