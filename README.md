@@ -27,9 +27,9 @@ A Python price-comparison tool that scrapes PC game storefront listings with **P
 
 
 ## Setup & Usage
-
+```
 1. Install dependencies and Playwright browsers:
-   ```bash
+   ```
    pip install -r requirements.txt
    playwright install chromium
    ```
@@ -48,3 +48,4 @@ A Python price-comparison tool that scrapes PC game storefront listings with **P
     ```
     pytest
     ```
+```

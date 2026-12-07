@@ -1,6 +1,5 @@
 import asyncio
 from urllib.parse import quote_plus
-from decimal import Decimal
 from playwright.async_api import async_playwright
 from configs.site_configs import (loaded, kinguin)
 from utils.utils import clean_price, availability_checker, get_game_title, cookie_rejecter, site_results, add_api_results
