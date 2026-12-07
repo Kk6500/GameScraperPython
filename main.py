@@ -6,6 +6,7 @@ from configs.site_configs import (loaded, kinguin)
 from utils.utils import clean_price, availability_checker, get_game_title, cookie_rejecter, site_results, add_api_results
 from api.api import search_game, get_game_prices
 from dotenv import load_dotenv
+from pathlib import Path
 
 
 load_dotenv()
@@ -23,6 +24,7 @@ async def scrape_sites():
         gamecount = 0
         configs = [loaded, kinguin]
         game_dict = {}
+        cheapest_offers = []
         while gamecount < 10:
             game_title = get_game_title(gamecount)
             if game_title is False:
@@ -79,15 +81,12 @@ async def scrape_sites():
                         itad_prices = await get_game_prices(game_id)
 
                     print(itad_prices)
-                    #{'current_price': 50.99, 'current_shop': 'PlanetPlay', 'historical_low': 29.95, 'historical_low_shop': 'GameBillet'}
                     itad_current_price = itad_prices['current_price']
-                    #itad_current_price = clean_price(itad_current_price)
                     itad_current_price_shop = itad_prices['current_shop']
                     itad_historical_low = itad_prices['historical_low']
-                    #itad_historical_low = clean_price(itad_historical_low)
                     itad_historical_low_shop = itad_prices['historical_low_shop']
 
-
+                    #finds the lowest website price
                     website_lowest = 9999
                     website_lowest_store = ""
                     prices = game_dict[game_title]
@@ -95,9 +94,6 @@ async def scrape_sites():
                         if game_price123[0] < website_lowest:
                             website_lowest = game_price123[0]
                             website_lowest_store = game_price123[1]
-
-                    if website_lowest > itad_current_price:
-                        print("")
 
                 except Exception as e:
                     print(f"Error: {e}")
@@ -110,19 +106,28 @@ async def scrape_sites():
             add_api_results(itad_dict, game_title, itad_prices)
             print(itad_dict)
 
-            if website_lowest < itad_current_price:
-                price_result = f"{website_lowest} on {website_lowest_store} is lower than {itad_current_price} we beat the current price api"
-            elif website_lowest < itad_historical_low:
-                price_result = f"{website_lowest} on {website_lowest_store} is lower than {itad_historical_low} we beat the all time price api"
+            if website_lowest < itad_historical_low:
+                price_result = f"{game_title} for {website_lowest} on {website_lowest_store} is lower than {itad_historical_low} we beat the all time price api"
+                cheapest_offers.append([game_title, website_lowest, website_lowest_store])
+            elif website_lowest < itad_current_price:
+                price_result = f"{game_title} for{website_lowest} on {website_lowest_store} is lower than {itad_current_price} we beat the current price api"
+                cheapest_offers.append([game_title, website_lowest, website_lowest_store])
             else:
-                price_result = f"{itad_current_price} is lower than {website_lowest} on {website_lowest_store} the api did its job"
+                price_result = f"{game_title} for {itad_current_price} on {itad_current_price_shop} is lower than {website_lowest} on {website_lowest_store} the api did its job"
+                cheapest_offers.append([game_title, itad_current_price, itad_current_price_shop])
             print(price_result)
-
+            print(cheapest_offers)
 
 
             gamecount += 1
 
-
+        #resets old results
+        output_file = Path("results.txt")
+        output_file.write_text("", encoding="utf-8")  
+        #writes new results
+        with open("results.txt", "w", encoding="utf-8") as f:
+            for list in cheapest_offers:
+                f.write(f"{list}\n")
 
         await browser.close()
 
