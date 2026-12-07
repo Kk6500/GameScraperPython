@@ -78,8 +78,9 @@ def write_to_file(cheapest_offers):
     output_file.write_text("", encoding="utf-8")  
     #writes new results
     with open("results.txt", "w", encoding="utf-8") as f:
-        for list in cheapest_offers:
-            f.write(f"{list}\n")
+        f.write("The cheapest options for each game were: \n")
+        for game, price, store in cheapest_offers:
+            f.write(f"['{game}', '${price}', '{store}']\n")
 
 def cheapest_website(game_dict, game_title):
     website_lowest = 9999
