@@ -1,6 +1,7 @@
 import re
 from decimal import Decimal
 from playwright.async_api import TimeoutError
+from pathlib import Path
 
 #removes anything that isn't a number or .
 def clean_price(price: str) -> Decimal:
@@ -57,3 +58,35 @@ def add_api_results(itad_dict, game_title, itad_prices):
     itad_dict[game_title] = []
     itad_dict[game_title].append(["API historical low", itad_prices['historical_low'],itad_prices["historical_low_shop"]])
     itad_dict[game_title].append(["API current low", itad_prices['current_price'], itad_prices['current_shop']])
+
+def determine_cheapest(website_lowest, itad_historical_low, game_title, website_lowest_store, cheapest_offers, itad_current_price, itad_current_price_shop):
+    if website_lowest < itad_historical_low:
+        price_result = f"{game_title} for {website_lowest} on {website_lowest_store} is lower than {itad_historical_low} we beat the all time price api"
+        cheapest_offers.append([game_title, website_lowest, website_lowest_store])
+    elif website_lowest < itad_current_price:
+        price_result = f"{game_title} for{website_lowest} on {website_lowest_store} is lower than {itad_current_price} we beat the current price api"
+        cheapest_offers.append([game_title, website_lowest, website_lowest_store])
+    else:
+        price_result = f"{game_title} for {itad_current_price} on {itad_current_price_shop} is lower than {website_lowest} on {website_lowest_store} the api did its job"
+        cheapest_offers.append([game_title, itad_current_price, itad_current_price_shop])
+    print(price_result)
+    print(cheapest_offers)
+
+def write_to_file(cheapest_offers):
+    #resets old results
+    output_file = Path("results.txt")
+    output_file.write_text("", encoding="utf-8")  
+    #writes new results
+    with open("results.txt", "w", encoding="utf-8") as f:
+        for list in cheapest_offers:
+            f.write(f"{list}\n")
+
+def cheapest_website(game_dict, game_title):
+    website_lowest = 9999
+    website_lowest_store = ""
+    prices = game_dict[game_title]
+    for game_price123 in prices:
+        if game_price123[0] < website_lowest:
+            website_lowest = game_price123[0]
+            website_lowest_store = game_price123[1]
+    return website_lowest, website_lowest_store

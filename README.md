@@ -48,4 +48,3 @@ A Python price-comparison tool that scrapes PC game storefront listings with **P
     ```
     pytest
     ```
-```

@@ -2,14 +2,12 @@ import asyncio
 from urllib.parse import quote_plus
 from playwright.async_api import async_playwright
 from configs.site_configs import (loaded, kinguin)
-from utils.utils import clean_price, availability_checker, get_game_title, cookie_rejecter, site_results, add_api_results
+from utils.utils import (clean_price, availability_checker, get_game_title, cookie_rejecter, 
+site_results, add_api_results, determine_cheapest, write_to_file, cheapest_website)
 from api.api import search_game, get_game_prices
 from dotenv import load_dotenv
-from pathlib import Path
 
-
-load_dotenv()
-    
+load_dotenv()    
 async def scrape_sites():
     async with async_playwright() as playwright:
 
@@ -86,13 +84,9 @@ async def scrape_sites():
                     itad_historical_low_shop = itad_prices['historical_low_shop']
 
                     #finds the lowest website price
-                    website_lowest = 9999
-                    website_lowest_store = ""
-                    prices = game_dict[game_title]
-                    for game_price123 in prices:
-                        if game_price123[0] < website_lowest:
-                            website_lowest = game_price123[0]
-                            website_lowest_store = game_price123[1]
+                    cheapest_website_results = cheapest_website(game_dict, game_title)
+                    website_lowest = cheapest_website_results[0]
+                    website_lowest_store = cheapest_website_results[1]
 
                 except Exception as e:
                     print(f"Error: {e}")
@@ -104,36 +98,16 @@ async def scrape_sites():
             itad_dict = {}
             add_api_results(itad_dict, game_title, itad_prices)
             print(itad_dict)
-
-            if website_lowest < itad_historical_low:
-                price_result = f"{game_title} for {website_lowest} on {website_lowest_store} is lower than {itad_historical_low} we beat the all time price api"
-                cheapest_offers.append([game_title, website_lowest, website_lowest_store])
-            elif website_lowest < itad_current_price:
-                price_result = f"{game_title} for{website_lowest} on {website_lowest_store} is lower than {itad_current_price} we beat the current price api"
-                cheapest_offers.append([game_title, website_lowest, website_lowest_store])
-            else:
-                price_result = f"{game_title} for {itad_current_price} on {itad_current_price_shop} is lower than {website_lowest} on {website_lowest_store} the api did its job"
-                cheapest_offers.append([game_title, itad_current_price, itad_current_price_shop])
-            print(price_result)
-            print(cheapest_offers)
-
-
+            #determines the cheapest game 
+            determine_cheapest(website_lowest, itad_historical_low, game_title, website_lowest_store, cheapest_offers, itad_current_price, itad_current_price_shop)
             gamecount += 1
+            write_to_file(cheapest_offers)
 
-        #resets old results
-        output_file = Path("results.txt")
-        output_file.write_text("", encoding="utf-8")  
-        #writes new results
-        with open("results.txt", "w", encoding="utf-8") as f:
-            for list in cheapest_offers:
-                f.write(f"{list}\n")
 
         await browser.close()
 
-
 if __name__ == "__main__":
     asyncio.run(scrape_sites())
-
 
 # something for parallelization per site. 
 # finally implement something for github actions
