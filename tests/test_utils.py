@@ -1,6 +1,7 @@
 from decimal import Decimal
 from utils.utils import (clean_price, availability_checker, get_game_title, 
-                         add_api_results, determine_cheapest, write_to_file)
+                         add_api_results, determine_cheapest, cheapest_website)
+# from unittest.mock import patch
 from unittest.mock import patch
 import pytest
 
@@ -127,14 +128,27 @@ def test_tie_falls_into_else_branch():
     )
     assert offers == [["neon white", Decimal("6.99"), "Steam"]]
 
+def test_cheapest_website_normal():
+    game_dict = {
+        "hollowknight": [[Decimal(5.00), "kinguin"],[Decimal(6.00), "steam"],]}
+    game_title = "hollowknight"
+    cheapest_website_results = cheapest_website(game_dict,game_title)
 
-# def write_to_file(cheapest_offers):
-#     #resets old results
-#     output_file = Path("results.txt")
-#     output_file.write_text("", encoding="utf-8")  
-#     #writes new results
-#     with open("results.txt", "w", encoding="utf-8") as f:
-#         f.write("The cheapest options for each game were: \n")
-#         for game, price, store in cheapest_offers:
-#             f.write(f"['{game}', '${price}', '{store}']\n")
+    assert cheapest_website_results == (Decimal(5.00), "kinguin")
 
+
+def test_cheapest_website_tie():
+    game_dict = {
+        "hollowknight": [[Decimal(5.00), "kinguin"],[Decimal(5.00), "steam"],]}
+    game_title = "hollowknight"
+    cheapest_website_results = cheapest_website(game_dict,game_title)
+
+    assert cheapest_website_results == (Decimal(5.00), "steam")
+
+def test_cheapest_website_solo():
+    game_dict = {
+        "hollowknight": [[Decimal(5.00), "steam"],]}
+    game_title = "hollowknight"
+    cheapest_website_results = cheapest_website(game_dict,game_title)
+
+    assert cheapest_website_results == (Decimal(5.00), "steam")

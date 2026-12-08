@@ -54,7 +54,6 @@ async def scrape_sites():
                 itad_current_price = itad_prices['current_price']
                 itad_current_price_shop = itad_prices['current_shop']
                 itad_historical_low = itad_prices['historical_low']
-                #itad_historical_low_shop = itad_prices['historical_low_shop']
 
                 #finds the lowest website price
                 cheapest_website_results = cheapest_website(game_dict, game_title)
@@ -71,5 +70,5 @@ async def scrape_sites():
 if __name__ == "__main__":
     asyncio.run(scrape_sites())
 # finally implement something for github actions
-# things like the Page Object Model (POM), fixtures, parallel test execution, reporting (like Allure), and handling flaky tests.
+#  fixtures, parallel test execution, reporting (like Allure), and handling flaky tests.
 # • Expand your testing scope: Look into contract testing, mocking/stubbing APIs, and containerized test runs with Docker.

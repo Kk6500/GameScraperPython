@@ -75,12 +75,13 @@ def write_to_file(cheapest_offers):
         for game, price, store in cheapest_offers:
             f.write(f"['{game}', '${price}', '{store}']\n")
 
+#finds cheapest website
 def cheapest_website(game_dict, game_title):
     website_lowest = 9999
     website_lowest_store = ""
     prices = game_dict[game_title]
     for game_price123 in prices:
-        if game_price123[0] < website_lowest:
+        if game_price123[0] <= website_lowest:
             website_lowest = game_price123[0]
             website_lowest_store = game_price123[1]
     return website_lowest, website_lowest_store
