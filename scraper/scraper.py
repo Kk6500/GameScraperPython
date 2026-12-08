@@ -1,11 +1,19 @@
 import asyncio
-from urllib.parse import quote_plus
-from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
+from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from configs.site_configs import (loaded, kinguin)
-from utils.utils import (clean_price, availability_checker, get_game_title, cookie_rejecter, 
-site_results, add_api_results, determine_cheapest, write_to_file, cheapest_website)
-from api.api import search_game, get_game_prices
-from dotenv import load_dotenv
+from utils.utils import (clean_price, availability_checker,site_results)
+
+# rejects the cookie notification if needed
+async def cookie_rejecter(site, page):
+    if site.cookie_reject != "":
+        try:
+            await page.locator(site.cookie_reject).wait_for(
+                state="visible",
+                timeout=2500
+            )
+            await page.locator(site.cookie_reject).click()
+        except TimeoutError:
+            pass
 
 async def scrape_single_site(
     browser,

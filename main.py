@@ -2,8 +2,7 @@ import asyncio
 from urllib.parse import quote_plus
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
 from configs.site_configs import (loaded, kinguin)
-from utils.utils import (clean_price, availability_checker, get_game_title, cookie_rejecter, 
-site_results, add_api_results, determine_cheapest, write_to_file, cheapest_website)
+from utils.utils import (get_game_title, add_api_results, determine_cheapest, write_to_file, cheapest_website)
 from api.api import search_game, get_game_prices
 from dotenv import load_dotenv
 from scraper.scraper import scrape_single_site

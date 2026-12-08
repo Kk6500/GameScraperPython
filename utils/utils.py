@@ -1,6 +1,5 @@
 import re
 from decimal import Decimal
-from playwright.async_api import TimeoutError
 from pathlib import Path
 
 #removes anything that isn't a number or .
@@ -34,18 +33,6 @@ def get_game_title(gamecount):
             return False
     return input("enter game title: ")
 
-# rejects the cookie notification if needed
-async def cookie_rejecter(site, page):
-    if site.cookie_reject != "":
-        try:
-            await page.locator(site.cookie_reject).wait_for(
-                state="visible",
-                timeout=2500
-            )
-            await page.locator(site.cookie_reject).click()
-        except TimeoutError:
-            pass
-
 # adds price and the site it was found into gamedict bound to key title
 def site_results(game_title, game_dict, game_price, site_found):
     if game_title not in game_dict:
@@ -64,8 +51,14 @@ def determine_cheapest(website_lowest, itad_historical_low, game_title, website_
         price_result = f"{game_title} for {website_lowest} on {website_lowest_store} is lower than {itad_historical_low} we beat the all time price api"
         cheapest_offers.append([game_title, website_lowest, website_lowest_store])
     elif website_lowest < itad_current_price:
-        price_result = f"{game_title} for{website_lowest} on {website_lowest_store} is lower than {itad_current_price} we beat the current price api"
+        price_result = f"{game_title} for {website_lowest} on {website_lowest_store} is lower than {itad_current_price} we beat the current price api"
         cheapest_offers.append([game_title, website_lowest, website_lowest_store])
+    elif website_lowest == itad_current_price:
+        price_result = (
+            f"{game_title} for {itad_current_price} on {itad_current_price_shop} "
+            f"ties current web price {website_lowest} on {website_lowest_store}"
+        )
+        cheapest_offers.append([game_title, itad_current_price, itad_current_price_shop])
     else:
         price_result = f"{game_title} for {itad_current_price} on {itad_current_price_shop} is lower than {website_lowest} on {website_lowest_store} the api did its job"
         cheapest_offers.append([game_title, itad_current_price, itad_current_price_shop])
