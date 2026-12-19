@@ -16,13 +16,8 @@ async def cookie_rejecter(site, page):
             pass
 
 async def scrape_single_site(
-    browser,
-    site,
-    game_title: str,
-    url_title: str,
-    game_dict: dict,
-    state_lock: asyncio.Lock,
-    semaphore: asyncio.Semaphore,
+    browser, site, game_title: str, url_title: str,
+    game_dict: dict, state_lock: asyncio.Lock, semaphore: asyncio.Semaphore,
 ):
     async with semaphore:
         context = await browser.new_context(
@@ -44,6 +39,7 @@ async def scrape_single_site(
                 print(f"timed out trying to find the game listing on {site}")
                 return
 
+            title = None
             try:
                 title = await gamecard.locator(site.title_selector).first.inner_text(timeout=4000)
                 print(title)
