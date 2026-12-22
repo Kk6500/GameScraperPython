@@ -1,6 +1,7 @@
 # **Game Price Scraper & QA Validation Suite**
 
-[![Tests](https://github.com/<owner>/<repo>/actions/workflows/tests.yml/badge.svg)](https://github.com/<owner>/<repo>/actions/workflows/tests.yml)
+[![Tests](https://github.com/Kk6500/GamePriceScraperPY/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Kk6500/GamePriceScraperPY/actions/workflows/tests.yml)
+
 
 A Python price-comparison tool that scrapes PC game storefront listings with **Playwright** and compares scraped prices against **current** and **historical lows** from the **IsThereAnyDeal API**. Results are written to `results.txt`.
 
