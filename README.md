@@ -34,8 +34,10 @@ A Python price-comparison tool that scrapes PC game storefront listings with **P
 └── README.md
 
 
+```
+Setup & Usage
+```
 
-## Setup & Usage
 ```
 1. Install dependencies and Playwright browsers:
    ```
