@@ -1,12 +1,10 @@
-# **Game Price Scraper & QA Validation Suite**
-
 [![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml)
 
 # Game Price Scraper & QA Validation Suite
 
 Async Python price-comparison and QA validation tool that scrapes PC game storefront listings with Playwright, normalizes prices with `Decimal`, and compares results against IsThereAnyDeal current and historical lows (written to `results.txt`).
 
-## **Features**
+## Features
 
 - **Config-Driven Playwright Scraping:** Uses `SiteScraperConfig` dataclasses (`configs/site_configs.py`) to isolate **site URLs**, **wait selectors**, **card/title/price locators**, and **cookie-banner dismissal rules** per storefront.
 - **Exact Price Normalization:** Parses currency strings into `Decimal` values to avoid floating-point rounding errors during price comparisons.
@@ -34,28 +32,26 @@ Async Python price-comparison and QA validation tool that scrapes PC game storef
 ├── .env.example            # Example environment variables
 ├── main.py                 # Async scraping and comparison entry point
 └── README.md
-
-
-
 ```
+
 ## Setup & Usage
 1. Install dependencies and Playwright browsers:
-   ```
+   ```bash
    pip install -r requirements.txt
    playwright install chromium
    ```
 
 2. Configure environment variables (edit .env with your API key):
-    ```
+    ```bash
     cp .env.example .env
     ```
 
 3. Run the scraper:
-    ```
+    ```bash
     python main.py
     ```
 
 4. Run unit tests:
-    ```
+    ```bash
     pytest
     ```
