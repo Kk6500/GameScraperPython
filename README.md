@@ -2,7 +2,9 @@
 
 [![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml)
 
-A Python price-comparison tool that scrapes PC game storefront listings with **Playwright** and compares scraped prices against **current** and **historical lows** from the **IsThereAnyDeal API**. Results are written to `results.txt`.
+# Game Price Scraper & QA Validation Suite
+
+Async Python price-comparison and QA validation tool that scrapes PC game storefront listings with Playwright, normalizes prices with `Decimal`, and compares results against IsThereAnyDeal current and historical lows (written to `results.txt`).
 
 ## **Features**
 
@@ -36,7 +38,7 @@ A Python price-comparison tool that scrapes PC game storefront listings with **P
 
 
 ```
-##Setup & Usage
+## Setup & Usage
 1. Install dependencies and Playwright browsers:
    ```
    pip install -r requirements.txt
