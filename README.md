@@ -11,7 +11,7 @@ Async Python price-comparison and QA validation tool that scrapes PC game storef
 - **API Baseline Comparison:** Queries IsThereAnyDeal (`api/api.py`) for **game IDs**, **current lowest prices**, and **historical lows**, then compares them against scraped storefront prices.
 - **Testing & CI:** Uses `pytest` with shared fixtures (`conftest.py`), factory helpers (`helpers.py`), API unit tests (`test_api.py`), utility tests (`test_utils.py`), and GitHub Actions CI on pushes and pull requests.
 
-## **Project Structure**
+## Project Structure
 
 ```text
 .
