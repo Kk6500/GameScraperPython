@@ -1,4 +1,4 @@
-[![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)][![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml)
+[![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml)
 
 # Game Price Scraper & QA Validation Suite
 
