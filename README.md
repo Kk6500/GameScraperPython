@@ -1,4 +1,4 @@
-[![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml)
+[![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)][![Tests](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Kk6500/GameScraperPython/actions/workflows/tests.yml)
 
 # Game Price Scraper & QA Validation Suite
 
@@ -34,31 +34,33 @@ Async Python price-comparison and QA validation tool that scrapes PC game storef
 ├── Dockerfile.test         # Containerized test environment
 ├── main.py                 # Async scraping and comparison entry point
 └── README.md
+```
 
 ## Setup & Usage
+
 1. Install dependencies and Playwright browsers:
    ```bash
    pip install -r requirements.txt
    playwright install chromium
    ```
 
-2. Configure environment variables (edit .env with your API key):
-    ```bash
-    cp .env.example .env
-    ```
+2. Configure environment variables (edit `.env` with your API key):
+   ```bash
+   cp .env.example .env
+   ```
 
 3. Run the scraper:
-    ```bash
-    python main.py
-    ```
+   ```bash
+   python main.py
+   ```
 
 4. Run unit tests:
-    ```bash
-    pytest
-    ```
+   ```bash
+   pytest
+   ```
+
 5. Run tests in Docker:
    ```bash
    docker build -f Dockerfile.test -t gamescraper-tests .
    docker run --rm gamescraper-tests
    ```
-
