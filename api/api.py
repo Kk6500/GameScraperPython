@@ -1,6 +1,7 @@
 import os
 import httpx
 from decimal import Decimal
+
 #gets game and game id from ITAD
 async def search_game(game_title):
     ITAD_API_KEY = os.getenv("ITAD_API_KEY")
