@@ -16,3 +16,14 @@ jobs:
           cache: "pip"
       - run: pip install -r requirements.txt pytest
       - run: pytest -v
+      
+  docker-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build test image
+        run: docker build -f Dockerfile.test -t gamescraper-tests .
+
+      - name: Run pytest in container
+        run: docker run --rm gamescraper-tests
